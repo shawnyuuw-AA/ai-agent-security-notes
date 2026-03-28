@@ -87,8 +87,6 @@ This separation preserves accountability while allowing execution to remain cont
 
 ### Execution Flow
 
-### Execution Flow
-
 ```text
 Intent
   ↓
