@@ -1,4 +1,6 @@
-# Rethinking Authority in AI Agent Systems: A Computed Authority Approach
+# Rethinking Authority in AI Agent Systems: Toward Authorityless Agents
+
+A short technical note on securing AI agent execution through runtime authority computation and action-level adjudication.
 
 ## 1. Problem
 
@@ -40,7 +42,7 @@ These assumptions break down in AI-driven systems.
 - **Uncontrolled Delegation**  
   Agent-to-sub-agent chains may propagate authority without sufficient validation or accountability.
 
-In short, the agent is acting, but the agent should not automatically be trusted as the authority-bearing subject.
+In short, the agent is acting, but the system incorrectly treats the agent as an authority-bearing subject.
 
 ## 3. Key Insight
 
@@ -70,14 +72,14 @@ The core idea is to redefine authority not as a static permission set, but as a 
 A key part of the model is the explicit separation of two subjects:
 
 - **s_intent**: the human originator of intent  
-  - trusted
-  - accountable
-  - the true source of legitimacy
+  - trusted  
+  - accountable  
+  - the true source of legitimacy  
 
 - **s_exec**: the execution entity (the agent)  
-  - operationally useful
-  - not inherently trustworthy
-  - should not independently carry full authority
+  - operationally useful  
+  - not inherently trustworthy  
+  - should not independently carry full authority  
 
 This separation preserves accountability while allowing execution to remain controllable.
 
@@ -89,10 +91,22 @@ Intent → Action Proposal → Adjudication → Execution
 
 Each action must pass runtime evaluation, including:
 
-- context validation
-- necessity evaluation
-- risk assessment
-- impact assessment
+- context validation  
+- necessity evaluation  
+- risk assessment  
+- impact assessment  
+
+### Authorityless Agent as a Security Outcome
+
+Under this model, the agent becomes an **authorityless agent**:
+
+an execution entity that may plan, invoke tools, or participate in delegation, but does not itself serve as an independent bearer of authority.
+
+Authority is instead:
+
+- derived from accountable human intent  
+- constrained by policy and context  
+- validated through adjudication before execution  
 
 ## 5. System Architecture
 
@@ -102,49 +116,51 @@ A minimal implementation of this model includes the following components.
 
 Responsible for:
 
-- deriving authority from user intent
-- representing authority as constraints
-- supporting delegation through controlled constraint transformation
+- deriving authority from user intent  
+- representing authority as constraints  
+- supporting delegation through controlled constraint transformation  
 
 ### Adjudication Engine
 
 Responsible for:
 
-- evaluating whether a proposed action is legitimate
-- making the final allow/deny/escalate decision
+- evaluating whether a proposed action is legitimate  
+- making the final allow / deny / escalate decision  
 
 The decision process incorporates:
 
-- risk
-- impact
-- necessity
-- contextual fit
+- risk  
+- impact  
+- necessity  
+- contextual fit  
 
 ### Constraint Engine
 
 Responsible for:
 
-- defining policies and allowable boundaries
-- encoding environmental, organizational, and task-specific constraints
+- defining policies and allowable boundaries  
+- encoding environmental, organizational, and task-specific constraints  
 
 ### Context Manager
 
 Responsible for:
 
-- materializing runtime context
-- supplying the system with the situational data required for adjudication
+- materializing runtime context  
+- supplying the system with the situational data required for adjudication  
 
 ### Provenance Manager
 
 Responsible for:
 
-- tracking action lineage
-- preserving accountability
-- enabling post-hoc audit and explanation
+- tracking action lineage  
+- preserving accountability  
+- enabling post-hoc audit and explanation  
 
 ## 6. What This Enables
 
-This approach enables several important security properties.
+A central outcome of this approach is the construction of an **authorityless agent**:
+
+an agent that remains operationally useful, but whose legitimacy is never assumed and whose authority is never intrinsic.
 
 ### Bounded Execution
 
@@ -163,21 +179,34 @@ Instead, it is transformed and constrained across delegation steps.
 
 Each action can be tied to a decision trace, allowing the system to explain:
 
-- what was requested
-- why it was allowed or denied
-- what context influenced the decision
+- what was requested  
+- why it was allowed or denied  
+- what context influenced the decision  
 
 ## 7. Practical Relevance
 
 This model directly addresses several major AI security concerns:
 
-- prompt injection
-- tool misuse
-- agent overreach
-- uncontrolled multi-agent delegation
-- weak accountability in autonomous execution chains
+- prompt injection  
+- tool misuse  
+- agent overreach  
+- uncontrolled multi-agent delegation  
+- weak accountability in autonomous execution chains  
 
-It is particularly relevant for enterprise AI systems where agents are allowed to interact with sensitive tools, privileged APIs, internal data, and operational workflows.
+It is particularly relevant for enterprise AI systems where agents are allowed to interact with:
+
+- sensitive tools  
+- privileged APIs  
+- internal data  
+- operational workflows  
+
+This model can be integrated into systems such as:
+
+- API gateways  
+- identity platforms  
+- privileged access management (PAM) systems  
+
+to enforce runtime control over AI-driven actions.
 
 ## 8. Implementation Status
 
@@ -185,17 +214,17 @@ A working prototype has been developed to validate the model.
 
 The prototype includes:
 
-- intent parsing
-- action proposal generation
-- pre-execution adjudication
-- tool invocation control
-- provenance tracking
+- intent parsing  
+- action proposal generation  
+- pre-execution adjudication  
+- tool invocation control  
+- provenance tracking  
 
 It supports:
 
-- multi-agent workflows
-- constraint-based delegation
-- execution-time validation of actions
+- multi-agent workflows  
+- constraint-based delegation  
+- execution-time validation of actions  
 
 This prototype demonstrates that the model is not only conceptually useful, but also implementable in practical AI-driven systems.
 
@@ -207,13 +236,15 @@ AI systems force us to revisit one of the most basic assumptions in security:
 
 Security must therefore evolve from:
 
-- identity-based permission
+- identity-based permission  
 
 to:
 
 - **action-level legitimacy validation**
 
-This shift is essential if we want AI agents to become operationally useful without becoming unbounded security liabilities.
+The goal is not merely to restrict agents, but to construct **authorityless agents**:
+
+agents that can execute, but whose authority is never assumed, only derived and adjudicated.
 
 ## Author
 
