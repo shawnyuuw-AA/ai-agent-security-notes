@@ -50,7 +50,7 @@ In short, the agent is acting, but the system incorrectly treats the agent as an
 
 Instead:
 
-> **Authority should be computed and validated at execution time.**
+> **Authority should be computed and adjudicated at execution time, rather than being pre-assigned and implicitly trusted.**
 
 This means that every proposed action must be evaluated in context, rather than being allowed simply because an agent possesses a token, role, or previously granted permission.
 
@@ -85,8 +85,20 @@ This separation preserves accountability while allowing execution to remain cont
 
 ### Execution Flow
 
+### Execution Flow
+
 ```text
-Intent → Action Proposal → Adjudication → Execution
+Intent
+  ↓
+Authority Derivation
+  ↓
+(Delegation / Transformation)
+  ↓
+Action Proposal
+  ↓
+Adjudication
+  ↓
+Execution
 ```
 
 Each action must pass runtime evaluation, including:
