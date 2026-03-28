@@ -2,6 +2,8 @@
 
 A short technical note on securing AI agent execution through runtime authority computation and action-level adjudication.
 
+AI agents can act — but they should not be trusted to hold authority.
+
 ## 1. Problem
 
 Modern AI systems are evolving from passive assistants into **active agents** capable of executing actions, such as:
@@ -101,6 +103,12 @@ Adjudication
 Execution
 ```
 
+This flow makes explicit that authority is:
+
+- derived from intent  
+- transformed through delegation  
+- and applied during adjudication to determine action legitimacy
+  
 Each action must pass runtime evaluation, including:
 
 - context validation  
@@ -110,9 +118,10 @@ Each action must pass runtime evaluation, including:
 
 ### Authorityless Agent as a Security Outcome
 
-Under this model, the agent becomes an **authorityless agent**:
+This model systematically constructs an **authorityless agent**:
 
-an execution entity that may plan, invoke tools, or participate in delegation, but does not itself serve as an independent bearer of authority.
+an execution entity that can act, plan, and invoke tools,  
+but can never act as an independent bearer of authority.
 
 Authority is instead:
 
@@ -257,6 +266,8 @@ to:
 The goal is not merely to restrict agents, but to construct **authorityless agents**:
 
 agents that can execute, but whose authority is never assumed, only derived and adjudicated.
+
+This is particularly relevant for systems where AI agents are granted access to credentials, secrets, or sensitive operations — a core concern in identity security platforms.
 
 ## Author
 
